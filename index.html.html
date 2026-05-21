@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Nilai UAS LKBB Offering EE</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fff3e0; /* Warna latar belakang oren muda */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(230, 81, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            border-top: 6px solid #f57c00; /* Aksen warna oren tua */
+        }
+
+        h1 {
+            color: #e65100;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #ffcc80;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #f57c00;
+        }
+
+        button {
+            width: 100%;
+            background-color: #f57c00;
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #e65100;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none; /* Disembunyikan sebelum pencarian */
+        }
+
+        .success {
+            background-color: #fff8e1;
+            border-left: 5px solid #ff9800;
+            text-align: left;
+        }
+
+        .error {
+            background-color: #ffebee;
+            border-left: 5px solid #f44336;
+            text-align: left;
+        }
+
+        .result-box h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .result-box p {
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .nilai-highlight {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e65100;
+            margin-top: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Pengumuman Nilai UAS</h1>
+        <p class="subtitle">Mata Kuliah LKBB Offering EE</p>
+
+        <div class="input-group">
+            <input type="text" id="inputNIM" placeholder="Masukkan NIM Anda di sini..." autocomplete="off">
+        </div>
+        <button onclick="cariNilai()">Cek Nilai</button>
+
+        <div id="resultBox" class="result-box">
+            </div>
+    </div>
+
+    <script>
+        // Data nilai yang dimasukkan sesuai dengan lampiran
+        const dataNilai = {
+            "250432623899": { nama: "ACHMAD NADHIF ADZKAR ZAKARIA", nilai: "80" },
+            "250432601841": { nama: "ADINDA SRI RAHAYU", nilai: "68" },
+            "250432601365": { nama: "AFIF RAYHAN", nilai: "75" },
+            "250432602997": { nama: "AHMAD RAFLI GUNAWAN", nilai: "59" },
+            "250432621956": { nama: "ALIR DORA OKIINA", nilai: "Belum ada nilai" },
+            "250432600298": { nama: "ANINDA PUTRI CAHYANINGSIH", nilai: "59" },
+            "250432618422": { nama: "AURELIA NATASHA DARMAWAN", nilai: "90" },
+            "250432625248": { nama: "AZZAROH FAIZATUN NAZLIAH", nilai: "54,5" },
+            "250432602740": { nama: "CAHYA KHAIRUNNISA", nilai: "77" },
+            "250432617780": { nama: "CHRISTIAN VIERI", nilai: "81,5" },
+            "250432618582": { nama: "DINNA AMALIA FITRI", nilai: "90,5" },
+            "250432630190": { nama: "DONNA YOSHE AMELIA SALSABILLA", nilai: "68" },
+            "250432624745": { nama: "ELEANORA BERLIAN PUJIANTO", nilai: "39" },
+            "250432625081": { nama: "FAHRUL DAFA ARIF RAMADHANI", nilai: "62,5" },
+            "250432600355": { nama: "FARRAS YOGA PRATAMA BACHRI", nilai: "68" },
+            "250432600964": { nama: "FIRLITA MAHARANI", nilai: "84,5" },
+            "250432618489": { nama: "INAYAH NISA KANITA", nilai: "90" },
+            "250432600575": { nama: "JATIDIRI MUHAMMAD", nilai: "90" },
+            "250432622392": { nama: "LANDES ALFAJRI PUTRA WICAKSANA", nilai: "57" },
+            "250432625354": { nama: "MAULIDIA ZAHRAH NABILA", nilai: "81,5" },
+            "250432601277": { nama: "MOHAMAD DHIA' ULHAQ", nilai: "Belum ada nilai" },
+            "250432621976": { nama: "MUHAMMAD FIRDAUS ALBAIHAQI", nilai: "39" },
+            "250432617414": { nama: "MUHAMMAD RAFI HAFIDDUDIN", nilai: "63,5" },
+            "250432623928": { nama: "MUHAMMAD YUSUF", nilai: "Belum ada nilai" },
+            "250432620200": { nama: "NADIA SALSABILA", nilai: "68" },
+            "250432600829": { nama: "NAJWA MU'AZAROH", nilai: "90" },
+            "250432622201": { nama: "NEYZA MAYNEZ ANDRI DWI PUTRI", nilai: "90" },
+            "250432622662": { nama: "PHAKSI MAULANA MANGKULUHUR DINASTI GANI", nilai: "66" },
+            "250432626467": { nama: "RAFIF RAMADHAN DHARMA PUTRA", nilai: "86" },
+            "250432619331": { nama: "RANI SETYAWATI SULEMAN", nilai: "70,5" },
+            "250432620722": { nama: "RISALA MINGKA ANTA AZELA", nilai: "68" },
+            "250432618430": { nama: "SABITA AMALIA RUSDA", nilai: "68" },
+            "250432620473": { nama: "SHAFIRA WAFA ARDIANTI", nilai: "90" },
+            "250432618371": { nama: "SYAHDEWA ISLAMY PUTRA AFANDI", nilai: "Belum ada nilai" },
+            "250432626093": { nama: "WILLIGIS ELKASUIS NURMADEWA", nilai: "72" },
+            "250432624692": { nama: "ZIDANE FARREL SYAHPUTRA", nilai: "Belum ada nilai" }
+        };
+
+        function cariNilai() {
+            const inputNIM = document.getElementById('inputNIM').value.trim();
+            const resultBox = document.getElementById('resultBox');
+            
+            // Bersihkan tampilan sebelumnya
+            resultBox.style.display = 'block';
+            resultBox.className = 'result-box'; 
+            resultBox.innerHTML = '';
+
+            if (inputNIM === '') {
+                resultBox.classList.add('error');
+                resultBox.innerHTML = '<h3>Peringatan</h3><p>Silakan masukkan NIM terlebih dahulu.</p>';
+                return;
+            }
+
+            const data = dataNilai[inputNIM];
+
+            if (data) {
+                // Jika NIM ditemukan
+                resultBox.classList.add('success');
+                resultBox.innerHTML = `
+                    <h3>Data Ditemukan</h3>
+                    <p><strong>NIM:</strong> ${inputNIM}</p>
+                    <p><strong>Nama:</strong> ${data.nama}</p>
+                    <p><strong>Nilai UAS:</strong></p>
+                    <span class="nilai-highlight">${data.nilai}</span>
+                `;
+            } else {
+                // Jika NIM tidak ditemukan
+                resultBox.classList.add('error');
+                resultBox.innerHTML = `
+                    <h3>Data Tidak Ditemukan</h3>
+                    <p>NIM <strong>${inputNIM}</strong> tidak terdaftar pada mata kuliah ini atau salah input.</p>
+                `;
+            }
+        }
+
+        // Fitur tekan tombol "Enter" untuk mencari
+        document.getElementById('inputNIM').addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                cariNilai();
+            }
+        });
+    </script>
+</body>
+</html>
